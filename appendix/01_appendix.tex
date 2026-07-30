@@ -1,0 +1,14 @@
+
+% \section{Detalhes Técnicos e Especificações da Simulação}
+
+% Este apêndice detalha os parâmetros técnicos e as configurações de software que sustentam a reprodutibilidade dos experimentos descritos neste artigo. O ambiente de desenvolvimento baseou-se integralmente na linguagem Python, versão 3.10, utilizando um ecossistema de bibliotecas especializadas para computação quântica. O framework PennyLane, na versão 0.32.0, foi empregado para a construção dos circuitos e para a execução da diferenciação automática através da funcionalidade de \textit{backpropagation}. Complementarmente, o Qiskit, versão 0.44.0, serviu como base para a emulação de ruído e interface com o simulador \textit{AerSimulator}, enquanto o PyTorch, versão 2.0.1, atuou como o motor de otimização clássica para a atualização dos parâmetros variacionais.
+
+% A arquitetura do circuito variacional foi estabelecida sobre um registrador composto por quatro qubits, utilizando um \textit{ansatz} do tipo \textit{Strongly Entangling Layers}. Em cada camada do modelo, aplicaram-se rotações unitárias universais seguidas por uma rede de portas $CNOT$ com topologia de conectividade circular. Para os cenários de simulação ruidosa, configurou-se um modelo de erro customizado cujos parâmetros de relaxamento térmico ($T_1$) e de-faseamento ($T_2$) foram extraídos das médias operacionais do processador quântico \textit{ibm\_brisbane}. Tais valores incluíram um tempo $T_1$ médio de \SI{120}{\micro\second}, um tempo $T_2$ de \SI{95}{\micro\second} e taxas de erro de porta de dois qubits da ordem de $8,5 \times 10^{-3}$, garantindo que o comportamento do simulador mimetizasse as limitações dos hardwares NISQ contemporâneos.
+
+
+
+% O processo de otimização via \textit{Simultaneous Perturbation Stochastic Approximation} (SPSA) foi calibrado com hiperparâmetros específicos para assegurar a estabilidade diante da variância estatística. O estágio de estabilização foi definido como dez por cento do total de épocas, com uma taxa de aprendizado inicial fixada em $0,16$ e uma constante de perturbação de $0,1$. Os coeficientes de decaimento alpha e gamma foram ajustados em $0,602$ e $0,101$, respectivamente, seguindo as recomendações da literatura para otimização estocástica em superfícies de custo ruidosas.
+
+
+
+% Quanto à organização dos artefatos digitais, o repositório do projeto respeita a estrutura hierárquica estabelecida pelo docente, onde o diretório principal abriga os cadernos Jupyter destinados à análise exploratória e aos scripts de treinamento. Todos os gráficos de desempenho e visualizações das fronteiras de decisão foram exportados estritamente em formato PDF para preservar a vetorização e a integridade visual nas submissões. O arquivo README.md centraliza as instruções de instalação e as dependências de sistema, servindo como guia definitivo para a execução dos scripts e verificação dos resultados apresentados.

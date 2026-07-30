@@ -1,0 +1,56 @@
+\section{Desenvolvimento do modelo}
+
+\subsection{Neural Ringer}
+
+A ação no nível \textit{fast} torna necessária a construção de variáveis que sejam de cálculo rápido e de dimensão baixa pra evitar o aumento da complexidade dos modelos \cite{bishopPatternRecognitionMachine2006} e atingir as restrições de tempo de processamento. Esse fato dificulta a utilização de todas as células do calorímetro como uma imagem tridimensional do chuveiro na entrada do modelo. Dessa forma, é desejável obter uma representação do evento que mantenha características da imagem original sem excesso de preprocessamento para que se possa aproveitar a capacidade das redes neurais de encontrar uma representação latente eficiente para o problema. Como resultado, foi empregado o uso de anéis concêntricos de energia \cite{seixasNeuralSecondlevelTrigger1996} para a caracterização do chuveiro a partir dos dados de calorimetria disponíveis nessa etapa.
+
+No nível L1, são estimados e fornecidos para o \textit{fast} os pontos centrais do evento em cada camada do calorímetro e a \ac{roi} ao redor desse ponto. A partir dessas informações, na etapa seguinte, são calculados os anéis concêntricos (Figura \ref{fig:aneis}) de forma que cada camada do detector seja uma seção transversal do cilindro que compreende o chuveiro. Esse método permite resumir em um vetor de 100 variáveis cerca de 99\% da energia do decaimento \cite{seixasNeuralSecondlevelTrigger1996} de um evento que possuía, anteriormente, mais de 1000 variáveis (1 variável por célula do calorímetro).
+
+\begin{figure}
+    \centerline{\includegraphics[width=\textwidth]{imgs/rings.jpg}}
+    \caption{Diagrama exemplificando a construção dos anéis no calorímetro \cite{atlascollaborationPerformanceElectronPhoton2020}.}
+    \label{fig:aneis}
+\end{figure}
+
+Esse vetor de 100 entradas então é normalizado por norma L1 \cite{bishopPatternRecognitionMachine2006} e utilizado como dados de entrada de um modelo de redes neurais. O Neural Ringer consiste em um comitê de redes, cada uma especializada em classificar se uma \ac{roi} possui elétrons para uma data região de $\eta$ do calorímetro e para um nível de energia do evento. O modelo foi desenvolvido dessa forma pois a dinâmica da resposta dos modelos depende da granularidade do detector (variável em $\eta$) e do processo físico de decaimento dominante ($\E_T$).
+
+\subsection{Redes Neurais Híbridas}
+\label{sec:redes-hibridas}
+
+A metodologia desse trabalho fundamenta-se na utilização de Redes Neurais Híbridas \cite{meglioPracticalGuideQuantum2023} como método de aprendizado de máquina. Essa abordagem consiste na utilização de camadas que usam funções parametrizadas em \ac{vqc} que possuem maior expressividade por mapearem um espaço tradicional de ordem N a um espaço de ordem $2^N$ por operar no conjunto complexo dos estados quânticos. A operação de \ac{vqc} pode ser dividida em 3 etapas.
+
+Um circuito quântico necessita de um estado inicial para realizar o processamento, a primeira etapa, portanto, consiste em mapear os dados de entrada em estados quânticos e é chamada de \textit{Embedding} ou \textit{Encoding} na literatura \cite{meglioPracticalGuideQuantum2023} e de mapeamento quântico nesse texto. O mapeamento de ângulo consiste no mapeamento dos dados de entrada em uma rotação em um dos eixos X, Y ou Z da esfera de Bloch e foi a técnica escolhida nesse trabalho por ser a mais simples e usada.
+
+A segunda etapa consiste no circuito variacional e diferentes arquiteturas propõem uma organização específica das portas lógicas quânticas para realizarem o processamento. Três arquiteturas foram escolhidas para esse trabalho de forma que introduzissem processamentos incrementais. A camada de entrelaçamento básico consiste na aplicação de uma rotação em um sentido ($R_X$) e o entrelaçamento de qubits adjacentes 2 a 2 até que todos eles estejam entrelaçados. Essa camada foi incluída como processamento básico e referência para as outras. A camada de rotação completa (Figura \ref{fig:rotacao-completa}) aplica a mesma abordagem anterior porém com rotação nos 3 eixos antes do entrelaçamento. Por último, a camada de entrelaçamento forte é uma implementação do circuito em \cite{mariaCircuitCentricQuantumClassifiers2018}. Esse circuito altera a lógica de entrelaçamento dos qubits em cada camada e permite a utilização de portas customizadas G (Figura \ref{fig:entrelacamento-forte}). Nesse trabalho, as portas G de uma entrada utilizadas foram a rotação nos três eixos e as portas G de duas portas foram a CNOT \cite{meglioPracticalGuideQuantum2023}. Os parâmetros ajustáveis de todos os circuitos são os ângulos dos operadores de rotação.
+
+Ao final, ocorre a medição do valor esperado da saída do circuito depois de passar por uma porta PauliZ como é comum na literatura \cite{meglioPracticalGuideQuantum2023}. Devido a ausência de um computador quântico disponível, o treinamento ocorreu via simulação utilizando Pennylane \cite{bergholmPennyLaneAutomaticDifferentiation2018} com \textit{backpropagation}\cite{haykinNeuralNetworksLearning2009}e retorno do valor esperado real. 
+
+\begin{figure}
+\centering
+\begin{subfigure}[b]{\textwidth}
+   \centering
+   \includegraphics[width=\textwidth]{imgs/strong_entangling_layers.png}
+   \caption{Exemplo de camada de rotação completa. A camada de entrelaçamento básico funciona da mesma forma porém há apenas rotação em X \cite{meglioPracticalGuideQuantum2023}.}
+   \label{fig:rotacao-completa} 
+\end{subfigure}
+\begin{subfigure}[b]{\textwidth}
+    \centering
+   \includegraphics[width=\textwidth]{imgs/circuit_example.png}
+   \caption{Exemplo de um circuito de entrelaçamento forte \cite{mariaCircuitCentricQuantumClassifiers2018}.}
+   \label{fig:entrelacamento-forte}
+\end{subfigure}
+\caption{Circuitos quânticos implementados como camadas nesse trabalho}
+\label{fig:circuitos}
+\end{figure}
+
+\subsection{Desenvolvimento do modelo}
+
+O treinamento dos modelos se deu por validação cruzada por K-Fold com múltiplas inicializações para evitar problemas de más inicializações \cite{bishopPatternRecognitionMachine2006}. Os algoritmos de trigger são avaliados utilizando a taxa de detecção de classe, nesse caso elétrons (Equação \ref{eq:pd}) e a taxa de detecção da não classe com jatos (Equação \ref{eq:fa}). Como fator de compromisso entre detecção de classe e não classe, utiliza-se o índice SP (Equação \ref{eq:sp}), que é reduzido se $P_D$ é baixo ou $F_A$ é elevado.
+
+\begin{align}
+    P_D &= \frac{TP}{TP + FN} \label{eq:pd} \\
+    F_A &= \frac{FP}{FP + TN} \label{eq:fa} \\
+    SP &= \sqrt{\sqrt{P_D \cdot (1 - F_A)} \cdot \frac{P_D + (1 - F_A)}{2}} \label{eq:sp}
+\end{align}
+
+Para o treinamento, foi definido um número indefinido de paradas. Ao final de cada época o índice SP é avaliado em vários limiares de classificação e é definido o limiar aquele que maximiza o SP ($SP_{max}$). Quando não houve mais otimização por 5 épocas, o treinamento é finalizado. Nessa abordagem foi treinado apenas um membro do comitê para $E_T \in [30, 40) GeV$ e $|\eta| = [0, 0.8)$, região de maior ocorrência do decaimento $Z->ee$, decaimento referência usado para a classe de elétrons. Para a não-classe do problema utilizou-se jatos hadrônicos com $E_T \geq 17GeV$. Também foi treinado um modelo MLP com a mesma arquitetura utilizada em \cite{atlascollaborationPerformanceElectronPhoton2020} para comparação com os modelos híbridos propostos na Seção \ref{sec:redes-hibridas}. Todos os \ac{vqc} utilizados consistiram em circuitos com duas camadas, ou seja, duas repetições dos circuitos mostrados na figura \ref{fig:circuitos}.

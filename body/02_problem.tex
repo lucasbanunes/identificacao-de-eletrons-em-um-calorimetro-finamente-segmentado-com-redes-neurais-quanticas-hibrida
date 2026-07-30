@@ -1,0 +1,71 @@
+\section{O sistema de \textit{trigger} do experimento ATLAS}
+\label{sec:problem}
+\subsection{Detector}
+
+O detector empregado no experimento \ac{atlas} consiste numa associação de diversos detectores menores. Esse trabalho foca na identificação de elétrons a partir dos seus chuveiros de partículas, nome dado ao decaimento em cascata de partículas dentro do detector conforme a Figura \ref{fig:chuveiros}. As características físicas da partícula geradora desses chuveiros altera suas propriedades. Na figura \ref{fig:chuveiro-hadronico} o chuveiro é mais esparso pois é gerado por hádrons (partículas feitas de quarks) que tendem a gerar muito mais partículas em seu decaimento do que elétrons e fótons que tipicamente geram chuveiros como os da figura \ref{fig:chuveiro-eletromagnetico}. O calorímetro, detector foco desse trabalho, é o detector desenvolvido para capturar essas diferenças espaciais para identificar o que ocorre dentro do experimento.
+
+\begin{figure}
+\centering
+\begin{subfigure}[b]{0.4\textwidth}
+   \centering
+   \includegraphics[width=\textwidth]{imgs/chuveiro_eletromagnetico.png}
+   \caption{Eletromagnético}
+   \label{fig:chuveiro-eletromagnetico} 
+\end{subfigure}
+\begin{subfigure}[b]{0.4\textwidth}
+    \centering
+   \includegraphics[width=\textwidth]{imgs/chuveiro_hadronico.png}
+   \caption{Hadrônico}
+   \label{fig:chuveiro-hadronico}
+\end{subfigure}
+\caption{Imagem 2D do desenvolvimento de dois chuveiros de características distintas. O chuveiro hadrônico é mais esparso em relação ao eletromagnético \cite{cherkashyna_overcoming_2014}}
+\label{fig:chuveiros}
+\end{figure}
+
+% (Figura \ref{fig:atlas}).
+
+% \begin{figure}[htbp]
+%     \centerline{\includegraphics[width=0.45\textwidth]{imgs/atlas_computer_image.jpg}}
+%     \caption{Imagem ilustrativa do detector ATLAS. \cite{pequenao_computer_2008}}
+%     \label{fig:atlas}
+% \end{figure}
+
+O calorímetro do \ac{atlas} possui um formato cilíndrico composto por um conjunto de células que captam a energia de parte do chuveiro que, quando combinadas, montam uma imagem da deposição espacial da energia dele. O sistema de coordenadas das células de cada camada do sensor é dada em função de $\phi$, ângulo azimutal ao redor do eixo do cilindro, e $\eta$, variável que quantifica o quão distante o evento está de um ângulo de 90 graus do feixe (Figura \ref{fig:coordenadas-atlas}). O tamanho físico das células depende da posição das mesmas no sistema de coordenadas. Aquelas mais próximas de um ângulo de 90 graus do feixe (menor $\eta$) tendem a ser menores que as demais, pois a probabilidade de ocorrência de eventos raros nessa região é maior. Esse fato cria regiões no calorímetro de granularidade distintas em função de $\eta$. O calorímetro é simétrico em relação a $\phi$.
+
+
+\begin{figure}
+    \centerline{\includegraphics[width=\textwidth]{imgs/seção_transversal_atlas_eta.png}}
+    \caption{Seção transversal do detector ATLAS com o valor de $|\eta|$ em evidência \cite{atlascollaborationATLASExperimentCERN2024}}
+    \label{fig:coordenadas-atlas}
+\end{figure}
+
+
+Além dessas diferenças gerais, o calorímetro é dividido em 3 grandes camadas. O \textit{Pre-Sampler} (PS) é a camada mais próxima do ponto de colisão e foi desenvolvida para captar chuveiros de partículas que iniciam perto do ponto de colisão e atingem o calorímetro em níveis mais avançados de decaimento. O calorímetro eletromagnético (EM) é constituído de 3 subcamadas (EM1, EM2, EM3) e foi projetado para captar chuveiros formados de partículas que interagem com o campo eletromagnético. Os elétrons, em especial, possuem chuveiros mais concentrados em relação a chuveiros hadrônicos (Figura \ref{fig:chuveiros}), consequentemente, as camadas EM possuem granularidade maior para captar essas características. Na parte mais externa, o calorímetro hadrônico possui como característica absorver chuveiros vindos de decaimentos hadrônicos e também possui 3 subcamadas (HAD1, HAD2, HAD3). Como esses tipos de chuveiros possuem uma largura maior que os eletromagnéticos, as células possuem uma granularidade menor em relação as outras camadas.
+
+
+Com uma composição de sensores que interagem com características físicas diferentes o método do \textit{Ringer} se insere unindo a informação desses dados para realizar a tomada de decisão.
+
+
+\subsection{Sistema de \textit{trigger}}
+
+O sistema de \textit{trigger} do \ac{atlas} visa filtrar de forma \textit{online} os eventos que ocorrem dentro do experimento, armazenando apenas aqueles que são de interesse para o estudo da física. Essa seletividade cria uma necessidade de precisão no sistema para que não se perca eventos raros de interesse.
+
+O sistema é dividido em cadeias de processamento para cada tipo de evento a ser detectado (elétrons, fótons, etc). Cada uma possui uma série de etapas sequenciais ,divididas em níveis de hardware e software, nas quais um evento precisa ser aprovado para ser membro da dada cadeia. No caso das cadeias de elétrons (Figura \ref{fig:cadeia_eletron}), foco desse trabalho, o processamento se dá, em ordem, pelas seguintes etapas: L1 (Implementada em hardware), \textit{Fast Calo}, \textit{Fast Electron}, \textit{Precision Calo} e \textit{Precision Electron} (Implementadas em software).     
+Elas são projetadas de forma a reduzir gradualmente o número de eventos pela rejeição de ruído para que a camada seguinte tenha mais tempo computacional para utilização de algoritmos mais complexos que a anterior a fim de melhorar a identificação.
+ 
+% A primeira etapa, L1, é a única baseada em hardware pois recebe todas as amostras geradas pela colisão e necessita de velocidade de processamento. Nessas etapas ocorrem a identificação de um evento e uma primeira rejeição de amostras que podem ser facilmente descartadas. Como a taxa de eventos ainda é elevada, as etapas \textit{fast} possuem reconstruções menos precisas de algumas variáveis do evento que podem ser calculadas rapidamente para rejeitar ruídos de fundo facilmente distinguíveis. Nos níveis \textit{precision}, a rejeição inicial de ruído disponibiliza capacidade computacional para uma reconstrução mais precisa das mesmas variáveis anteriores e outras. Como resultado, eventos de mais difícil distinção podem ser identificados corretamente.
+
+
+% Cada etapa de uma cadeia de processamento possui um limite de taxa de eventos no qual, caso seja ultrapassado, perde-se amostras que não conseguiram alocação na etapa seguinte. Uma taxa de saída com uma certa distância do limiar, portanto, é uma tarefa de importância no \textit{trigger} para evitar que o sistema fique sobrecarregado.
+
+
+Após o processamento online, os dados são salvos em disco e recebem uma última classificação, considerada como verdade final, por um algoritmo offline de máxima verossimilhança que possui acesso a todos os milhares de canais e variáveis calculadas do detector com a maior precisão disponível.
+
+
+O Ringer, portanto, se insere na etapa \textit{Fast Calo} e age sobre dados rapidamente construídos de calorimetria com foco em rejeição de ruído.
+
+\begin{figure}[htbp]
+    \centerline{\includegraphics[width=0.4\textwidth]{imgs/run2_electron_chain_diagram_adapted.png}}
+    \caption{Imagem ilustrativa dos vários níveis de processamento existentes para uma cadeia de eventos candidatos a elétrons com energia maior que 15 GeV. Adaptada de \cite{atlascollaborationPerformanceElectronPhoton2020}.}
+    \label{fig:cadeia_eletron}
+\end{figure}

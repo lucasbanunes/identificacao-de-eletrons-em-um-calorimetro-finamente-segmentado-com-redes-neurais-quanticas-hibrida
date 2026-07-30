@@ -1,0 +1,68 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{jinstpub} 
+\usepackage{lineno}
+\usepackage{siunitx}
+\usepackage{subcaption}
+\input{configs/acronyms}
+
+
+\linenumbers
+
+\title{\boldmath Identificação de Elétrons em um Calorímetro Finamente Segmentado com Redes Neurais Híbridas}
+
+% Collaborations
+
+%% [A] If main author
+%% \collaboration{\includegraphics[height=17mm]{collabroation-logo}\\[6pt]
+%%  XXX collaboration}
+
+%% or
+%% [B] If "on behalf of"
+%% \collaboration[c]{on behalf of XXX collaboration}
+
+
+% Authors
+% Please note that in JINST a corresponding author is required alongside with their e-mail addres
+% The "\note" macro will give a warning: "Ignoring empty anchor...", you can safely ignore it.
+
+%% [A] simple case: 2 authors, same institution
+%% \author[1]{A. Uthor\note{Corresponding author.}}
+%% \author{and A. Nother Author}
+%% \affiliation{Institution,\\Address, Country}
+
+%% or, e.g.
+%% [B] more complex case: 4 authors, 3 institutions, 2 footnotes
+%% \author[a,b,1]{F. Irst,\note{Corresponding author.}}
+%% \author[c]{S. Econd,}
+%% \author[a,2]{T. Hird\note{Also at Some University.}}
+%% \author[c,2]{and Fourth}
+%% \affiliation[a]{Institution_1,\\Address, Country}
+%% \affiliation[b]{Institution_2,\\Address, Country}
+%% \affiliation[c]{Institution_3,\\Address, Country}
+
+\author{Lucas Nunes}
+\affiliation{Laboratório de Processamento de sinals - LPS/UFRJ,\\
+Av. Athos da Silveira Ramos, 149, Bloco H, Sala H220}
+% E-mail addresses: only for the corresponding author
+\emailAdd{lucas.nunes@lps.ufrj.br}
+\input{abstract}
+
+\begin{document}
+\maketitle
+\flushbottom
+\input{body/01_introduction}
+\input{body/02_problem}
+\input{body/03_method}
+\input{body/04_results}
+\input{body/05_conclusion}
+\input{acknowledgments}
+\bibliographystyle{JHEP}
+%\bibliographystyle{JINST}
+\bibliography{main} 
+\appendix
+\input{appendix/01_appendix}
+
+
+\end{document}

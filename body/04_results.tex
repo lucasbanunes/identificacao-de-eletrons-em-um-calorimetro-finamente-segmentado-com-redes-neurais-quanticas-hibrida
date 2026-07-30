@@ -1,0 +1,73 @@
+\section{Resultados e Discussão}
+
+As figuras \ref{fig:max-sp}, \ref{fig:pd-sp-max} e \ref{fig:fa-sp-max} mostram os resultados nas métricas de avaliação para os diferentes modelos. Para cada \textit{fold} o marcador representa a média entre todas as inicializações e a barra de erro é calculada como 3 desvios padrões da média. Os valores centrais de todos os modelos parecem ser compatíveis exceto da arquitetura de entrelaçamento básico que apresenta uma margem de erro que cobre todo o limite do gráfico.
+
+\begin{figure}
+\centering
+\begin{subfigure}[b]{\textwidth}
+   \centering
+   \includegraphics[width=0.7\textwidth]{imgs/max_sp.png}
+   \caption{$SP_{max}$ para cada modelo em cada \textit{fold}.}
+   \label{fig:max-sp} 
+\end{subfigure}
+\begin{subfigure}[b]{\textwidth}
+    \centering
+   \includegraphics[width=0.7\textwidth]{imgs/pd_sp_max.png}
+   \caption{$P_D @ SP_{max}$ para cada modelo em cada \textit{fold}.}
+   \label{fig:pd-sp-max}
+\end{subfigure}
+\begin{subfigure}[b]{\textwidth}
+   \centering
+   \includegraphics[width=0.7\textwidth]{imgs/fa_sp_max.png}
+   \caption{$F_A @ SP_{max}$ para cada modelo em cada \textit{fold}.}
+   \label{fig:fa-sp-max} 
+\end{subfigure}
+\caption{Resultados dos treinamentos para todos os modelos. O eixo inferior é razão métrica de um modelo pela mesma métrica no modelo MLP de referência.}
+\label{fig:resultados}
+\end{figure}
+
+Na figura \ref{fig:resultados-basic-entangler} é desenhada a distribuição das métricas das inicializações por \textit{fold}, é possível ver que um ponto apresenta $P_D=1$ e $F_A=1$. Como apenas essa inicialização apresentou esse problema de todos os modelos e arquiteturas, considerou-se que esse modelo sofreu de má inicialização durante o treinamento. A análise da figura \ref{fig:resultados}, então, foi refeita desconsiderando essa inicialização de todos os modelos. 
+
+\begin{figure}
+\centering
+\begin{subfigure}[b]{\textwidth}
+   \centering
+   \includegraphics[width=0.7\textwidth]{imgs/basic_entangler_pd_max_sp.png}
+   \caption{Distribuição de $P_D @ SP_{max}$ para o modelo de entrelaçamento básico.}
+   \label{fig:basic-entangler-max-sp} 
+\end{subfigure}
+\begin{subfigure}[b]{\textwidth}
+    \centering
+   \includegraphics[width=0.7\textwidth]{imgs/basic_entangler_fa_max_sp.png}
+   \caption{Distribuição de $F_A @ SP_{max}$ para o modelo de entrelaçamento básico.}
+   \label{fig:basic-entangler-fa-sp-max}
+\end{subfigure}
+\caption{Distribuição das métricas de validação para a arquitetura de entrelaçamento básico.}
+\label{fig:resultados-basic-entangler}
+\end{figure}
+
+A figura \ref{fig:resultados-fixed} mostra os resultados atualizados sem o treinamento com erro de má inicialização. Há sobreposição completa das margens de erro de todos os modelos. Embora possua o maior número de parâmetros ajustáveis, a arquitetura de Entrelaçamento Forte (laranja) apresentou as maiores margens de erro nas métricas $P_D$ e $F_A$. Ao se comprar o critério de parada, entretanto, as margem de erro da razão são pequenas, o que permite uma comparação com significância. Porém, não há ordenamento claro, em cada \textit{fold} uma arquitetura apresenta resultados melhor que a outra, al;em das diferenças menores que 1\%. Isso mostra que não houve diferença significativa na introdução das arquiteturas propostas em comparação com a referência.  
+
+\begin{figure}
+\centering
+\begin{subfigure}[b]{\textwidth}
+   \centering
+   \includegraphics[width=0.7\textwidth]{imgs/max_sp_fixed.png}
+   \caption{$SP_{max}$ para cada modelo em cada \textit{fold} sem a inicialização com erro.}
+   \label{fig:max-sp-fixed} 
+\end{subfigure}
+\begin{subfigure}[b]{\textwidth}
+    \centering
+   \includegraphics[width=0.7\textwidth]{imgs/pd_sp_max_fixed.png}
+   \caption{$P_D @ SP_{max}$ para cada modelo em cada \textit{fold} sem a inicialização com erro.}
+   \label{fig:pd-sp-max-fixed}
+\end{subfigure}
+\begin{subfigure}[b]{\textwidth}
+   \centering
+   \includegraphics[width=0.7\textwidth]{imgs/fa_sp_max_fixed.png}
+   \caption{$F_A @ SP_{max}$ para cada modelo em cada \textit{fold} sem a inicialização com erro.}
+   \label{fig:fa-sp-max-fixed} 
+\end{subfigure}
+\caption{Resultados dos treinamentos para todos os modelos sem a incialização com erro. O eixo inferior é razão métrica de um modelo pela mesma métrica no modelo MLP de referência.}
+\label{fig:resultados-fixed}
+\end{figure}
